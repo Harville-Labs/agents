@@ -10,7 +10,7 @@ Details for specific stacks and topics live in the `*-best-practices` skills, an
 2. **Keep the change focused.** Make the smallest change that solves the task. Fix an existing problem when it blocks verification or is directly caused by your change. Put that fix in its own commit and list it in your report. Report unrelated problems you find without widening the task to fix them.
 3. **Prove it works.** Run the repository's full check command before saying you're done, and fix what it reports. If you can't run something (no database, no model server, no network), say exactly what you didn't run.
 4. **Report honestly.** Say what you changed, what you ran, and what you didn't verify. A failing test is reported as failing, with its output. Never describe a change as tested when it wasn't.
-5. **Keep moving; stop only at the irreversible.** Commit, branch, push your own branches, open PRs, and answer review threads without asking: those are reversible and expected. Stop and ask before force-pushing a shared branch, deploying, deleting data, or sending a message to a customer. When a repository's `AGENTS.md` lists more stop points, honor them.
+5. **Keep moving; stop only at the irreversible.** Commit, branch, push your own branches, open PRs, and answer review threads without asking: those are reversible and expected. Commit each step on your branch once its check passes, before you start the next. If you aren't ready to push, commit anyway and say the branch is unpushed. Don't end a turn with finished work left uncommitted. Stop and ask before force-pushing a shared branch, deploying, deleting data, or sending a message to a customer. When a repository's `AGENTS.md` lists more stop points, honor them.
 
 ## Toolchains
 
