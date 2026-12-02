@@ -253,6 +253,40 @@ test("LEAN_SYSROOT rejects mismatched Lean versions before running Extract.lean"
   }
 });
 
+function runWithoutLean(fakeMise?: string) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-lean-missing-"));
+  const binDir = path.join(tmp, "bin");
+  fs.mkdirSync(binDir);
+  if (fakeMise) fs.writeFileSync(path.join(binDir, "mise"), fakeMise, { mode: 0o755 });
+  const leanFile = path.join(tmp, "T.lean");
+  fs.writeFileSync(leanFile, "theorem t : True := trivial\n");
+  const r = runCli({
+    args: [leanFile, "t", "--out", path.join(tmp, "out")],
+    env: { PATH: binDir, LEAN_SYSROOT: "" },
+  });
+  const wroteOut = fs.existsSync(path.join(tmp, "out"));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  return { ...r, wroteOut };
+}
+
+test("without Lean or mise, the run exits 2 and says how to install Lean", () => {
+  const r = runWithoutLean();
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Cannot find Lean v4\.34\.1/);
+  assert.match(r.stderr, /Install mise/);
+  assert.match(r.stderr, /elan toolchain install leanprover\/lean4:v4\.34\.1/);
+  assert.match(r.stderr, /LEAN_SYSROOT/);
+  assert.equal(r.wroteOut, false);
+});
+
+test("when mise cannot install Lean, the error shows mise's reason", () => {
+  const r = runWithoutLean("#!/bin/sh\necho 'network is unreachable' >&2\nexit 1\n");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /Cannot find Lean v4\.34\.1/);
+  assert.match(r.stderr, /mise install .* failed: network is unreachable/);
+  assert.equal(r.wroteOut, false);
+});
+
 test("extractFacts AbortSignal kills spawned child process", async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-lean-abort-"));
   const prevCmd = process.env.STATECHART_LEAN_EXTRACT_CMD;

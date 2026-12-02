@@ -224,6 +224,7 @@ async function resolveToolchain(input: {
 
   const platform = platformKeyOf({ platform: process.platform, arch: process.arch });
   const toolSpec = platform ? miseLeanTool({ version: wanted, platform }) : undefined;
+  let miseFailure: string | undefined;
   if (toolSpec) {
     const miseEnv = { ...process.env, MISE_CEILING_PATHS: input.pkgDir };
     let where = await runChild({
@@ -249,6 +250,8 @@ async function resolveToolchain(input: {
           env: miseEnv,
           signal: input.signal,
         });
+      } else {
+        miseFailure = `mise install ${toolSpec} failed: ${installed.error?.message ?? installed.stderr.trim()}`;
       }
     }
     if (where.status === 0 && !where.error) {
@@ -282,7 +285,13 @@ async function resolveToolchain(input: {
   throw new Error(
     [
       `Cannot find Lean ${wanted}.`,
-      "Install elan (https://github.com/leanprover/elan) or set LEAN_SYSROOT.",
+      ...(miseFailure ? [miseFailure] : []),
+      "Do one of these, then run statechart again:",
+      ...(toolSpec
+        ? [`- Install mise (https://mise.jdx.dev). statechart then downloads Lean ${wanted}, which needs the network.`]
+        : []),
+      `- Install elan (https://github.com/leanprover/elan), run \`elan toolchain install leanprover/lean4:${wanted}\`, and set LEAN_SYSROOT=$HOME/.elan/toolchains/leanprover--lean4---${wanted}.`,
+      `- Set LEAN_SYSROOT to another Lean ${wanted} toolchain folder that holds bin/lean and bin/lake.`,
     ].join("\n"),
   );
 }
