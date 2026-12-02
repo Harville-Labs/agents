@@ -101,7 +101,7 @@ The default answer is **go**, which runs most of the others when its steps need 
 | Fix a bug test-first when a cheap local test exists | [`tdd`](../tdd/SKILL.md) |
 | Apply a language's rules to their code | [`typescript-best-practices`](../typescript-best-practices/SKILL.md), [`python-best-practices`](../python-best-practices/SKILL.md), [`go-best-practices`](../go-best-practices/SKILL.md), [`rust-best-practices`](../rust-best-practices/SKILL.md), [`svelte-best-practices`](../svelte-best-practices/SKILL.md) |
 | Apply the cross-language rules for code, tests, security, git, or deployment | [`code-best-practices`](../code-best-practices/SKILL.md), [`testing-best-practices`](../testing-best-practices/SKILL.md), [`security-best-practices`](../security-best-practices/SKILL.md), [`git-best-practices`](../git-best-practices/SKILL.md), [`deploy-best-practices`](../deploy-best-practices/SKILL.md) |
-| Remove AI slop from a diff before commit | [`deslop`](../deslop/SKILL.md) |
+| Remove AI slop from a diff before push | [`deslop`](../deslop/SKILL.md) |
 | Strip comments before review, using a reviewer that didn't write them | [`no-comments`](../no-comments/SKILL.md) |
 | Drive a CLI or TUI the way a user does, and capture proof | [`control-cli`](../control-cli/SKILL.md) |
 | Design or polish a UI in the repository's own style, or a default one, with motion and a screenshot QA round | [`ui-design`](../ui-design/SKILL.md) |

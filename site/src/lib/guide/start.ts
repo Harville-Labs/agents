@@ -108,7 +108,7 @@ export const start = (n: Counts): GuideSection[] => [
               'code: name the data shape first. across a function boundary: `architect`.',
               'fan-out: `swarm`. bakeoff: `arena`. contested design: `interrogate`.',
               'prose, including the reply: `unslop`. docs, PRs, commits: `technical-writing`.',
-              'before commit: `deslop`. before review: `no-comments`.',
+              'before push: `deslop`. before review: `no-comments`.',
               'shipping a UI or CLI: `control-ui` or `control-cli`.',
               'a number you measured: `benchmark-checklist`.',
               'PR status: babysit playbook. landing a green stack: shipping playbook.',

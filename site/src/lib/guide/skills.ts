@@ -192,7 +192,7 @@ export const skills: GuideSection[] = [
         title: [['deslop', 'skills/deslop/SKILL.md']],
         mono: true,
         one: 'cleans the diff so it reads hand-written.',
-        say: 'deslop removes the tells of AI-written code before commit.',
+        say: 'deslop removes the tells of AI-written code before push.',
         body: [
           {
             label: 'targets',

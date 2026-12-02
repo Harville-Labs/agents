@@ -1,6 +1,6 @@
 ---
 name: deslop
-description: Remove AI slop from a code diff before commit. Cuts defensive noise, needless abstraction, narrating comments, and style that doesn't match the file. Use before every commit, or for "deslop", "clean up this diff", or "remove the slop".
+description: Remove AI slop from a code diff before push. Cuts defensive noise, needless abstraction, narrating comments, and style that doesn't match the file. Use before every push, or for "deslop", "clean up this diff", or "remove the slop".
 disable-model-invocation: true
 ---
 

@@ -22,7 +22,7 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → **deslop**. Before review → **no-comments**.
+- Before push → **deslop**. Before review → **no-comments**.
 - Shipping UI or a CLI → **control-ui** or **control-cli**.
 - A number you measured → **benchmark-checklist**.
 - PR or MR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
@@ -74,7 +74,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Autonomy
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking. Commit each verified unit to your own branch once **deslop** has run on its diff, whether or not you push it yet.
+**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking. Commit often to your own branch, before tests pass and whether or not you push. Checks and **deslop** gate the push, not the commit.
 
 **Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
 

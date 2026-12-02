@@ -224,7 +224,7 @@ export const commands: [string, string][] = [
   ['why', 'Explain why it was built that way, from its history.'],
   ['teach', 'How and why together, in plain words.'],
   ['interrogate', 'Have other models attack a diff or design.'],
-  ['deslop', 'Clean agent slop out of a diff before committing.'],
+  ['deslop', 'Clean agent slop out of a diff before pushing.'],
   ['unslop', 'Clean slop out of prose.'],
   ['catchup', 'Catch up on what happened while you were away.'],
   ['reflect', 'Turn a lesson from the session into a skill change.'],
@@ -242,7 +242,7 @@ export const flow: [string, string][] = [
     'Prove',
     'Runs the real thing with control-cli or control-ui. A green unit test alone is not proof.',
   ],
-  ['Clean', 'deslop before commit, no-comments before review.'],
+  ['Clean', 'deslop before push, no-comments before review.'],
   ['Open a PR', 'Small ordered commits, a Why section, and docs in the same change.'],
   ['Babysit, ship', 'Drives review and CI to green, then lands only what was verified.'],
 ];
