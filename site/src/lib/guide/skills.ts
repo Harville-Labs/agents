@@ -152,11 +152,14 @@ export const skills: GuideSection[] = [
       {
         title: [['statechart', 'skills/statechart/SKILL.md']],
         mono: true,
-        one: "draws a system's states.",
+        one: "draws a system's states, or how a Lean 4 proof works.",
         say: 'a checked state machine you can also look at.',
         body: [
           {
             p: 'writes a TLA+ spec plus a view module and renders it as mermaid.',
+          },
+          {
+            p: 'charts a Lean 4 theorem as a lemma graph and a proof tree in plain words, and flags unproven gaps, failing steps, native code, and custom axioms. It uses Lean v4.34.1 from LEAN_SYSROOT, the PATH, or a mise download.',
           },
         ],
       },
