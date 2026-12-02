@@ -13,6 +13,7 @@ Notable changes to the hl stack. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
+- **go** and **show-me-your-work**: run notes (decision logs and resume notes) live in `.hl/notes/`, so one ignore line keeps them all out of git ([#37](https://github.com/Harville-Labs/agents/issues/37)).
 - The session reminder lives only in `rules/AGENTS.md`. The Claude Code hook, the Cursor hook, the OpenCode plugin, and the Pi extension print it (the last two through `lib/reminder.ts`), and Antigravity loads it as an always-on rule. The Pi extension no longer shows an "hl stack loaded" notice at every session start.
 - **go**'s Pi reference points `worker.md` at the right relative path (`../../../agents/worker.md`) and says how to list Pi models.
 - Skills point at the Paths and Model rows of the harness references instead of restating each harness's transcript folders and model commands.
