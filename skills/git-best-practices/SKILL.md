@@ -11,7 +11,7 @@ The **go** skill's Opening a PR and Shipping playbooks run the full loop. These 
 |------|---------|
 | Issue first | Nontrivial work starts from an issue labeled with area, priority, and type: `area:`, `P0`–`P2`, and `type:` on GitHub, scoped `area::`, `priority::0`–`priority::2`, and `type::` on GitLab. Assign the issue and its PR to yourself. |
 | Branch names | `<type>/<issue>-<slug>` from `main`, or `<type>/<slug>` without an issue. |
-| Commit as you go | Commit each coherent increment once its check passes, before starting the next. Commit locally even when you won't push yet. Push your own branch and open or update its PR without asking. |
+| Commit as you go | Commit each verified unit before starting the next, including a test committed to fail before its fix. Commit locally even when you won't push yet. Push your own branch and open or update its PR without asking. |
 | Ask only at the edge | Before a force-push to a shared branch, a push that deploys, or a release tag. |
 | Conventional Commits | `type(scope): summary`, imperative, no period. The scope is the package or area. A body says why. `!` and `BREAKING CHANGE:` for breaks. |
 | Bot pins stay bot-written | Never hand-write `chore(deploy)` image pins. |
