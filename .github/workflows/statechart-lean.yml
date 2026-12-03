@@ -1,0 +1,51 @@
+name: Statechart Lean
+
+on:
+  push:
+    branches: [main]
+    paths: ['skills/statechart/**', '.github/workflows/statechart-lean.yml']
+  pull_request:
+    paths: ['skills/statechart/**', '.github/workflows/statechart-lean.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills/statechart/scripts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - id: lean
+        name: Read the pinned Lean release
+        run: |
+          node --input-type=module -e '
+            import { SUPPORTED_LEAN } from "./lean/ir.ts";
+            import { miseLeanTool } from "./lean/toolchain.ts";
+            const spec = miseLeanTool({ version: SUPPORTED_LEAN, platform: "linux_x86_64" });
+            const [, url, sha256] = spec.match(/url=([^,]+),checksum=sha256:([0-9a-f]+)/);
+            console.log(`url=${url}\nsha256=${sha256}`);
+          ' >> "$GITHUB_OUTPUT"
+      - id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/lean
+          key: lean-${{ steps.lean.outputs.sha256 }}
+      - name: Install Lean
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/lean
+          curl -fsSL -o /tmp/lean.zip "${{ steps.lean.outputs.url }}"
+          echo "${{ steps.lean.outputs.sha256 }}  /tmp/lean.zip" | sha256sum -c
+          unzip -q /tmp/lean.zip -d ~/lean
+          rm /tmp/lean.zip
+      - run: echo "LEAN_SYSROOT=$(dirname "$(dirname "$(ls ~/lean/*/bin/lean)")")" >> "$GITHUB_ENV"
+      - run: node --disable-warning=ExperimentalWarning --test test/lean-*.test.ts
