@@ -122,6 +122,7 @@ The `principle-*` skills are one rule each. **go** reads and cites them, and you
 - Skills use the `skills/<name>/SKILL.md` format, with `name` (matching the directory) and a `description` that says when to use it. Name harnesses in the order Claude Code, OpenCode, Codex, Pi, Cursor, Antigravity, and give none a feature the others lack without saying why. See [Harnesses](#harnesses) for what adding one takes.
 - Bump `version` in every plugin manifest (`.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, `.antigravity-plugin/`) when skills or subagents change, so installed plugins update. `scripts/check.sh` fails when they differ.
 - `scripts/check.sh` (also run in CI) validates skill and subagent frontmatter, the plugin manifests and their versions, that every harness is wired up, the OpenCode plugin's and Pi extension's types, and every relative link.
+- When `skills/statechart/` changes, CI also runs statechart's Lean tests against the Lean release that `skills/statechart/scripts/lean/toolchain.ts` pins.
 
 ## Harnesses
 
