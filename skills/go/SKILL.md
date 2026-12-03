@@ -26,6 +26,7 @@ The remaining triggers live only here:
 - Shipping UI or a CLI → **control-ui** or **control-cli**.
 - A number you measured → **benchmark-checklist**.
 - PR or MR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
+- Waiting on a PR, a job, or a file → the watcher or the harness's scheduler, never a hand-written `sleep` loop or monitor script. Give anything you start in the background a deadline (`timeout`). Before you report, stop it and delete the scripts you wrote for it.
 - Bot review comments → judge each on its merits per `references/review-bot-triage.md`.
 - Long or unattended work → **show-me-your-work**.
 
