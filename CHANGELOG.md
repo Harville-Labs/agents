@@ -14,6 +14,7 @@ Notable changes to the hl stack. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
+- **go**'s `forges.md` says that `glab api` without `--paginate` returns one page (20 items on most endpoints, 15 on an MR's pipelines) with no sign that more exist, and its pipeline and job recipes now pass `--paginate --output ndjson` ([#57](https://github.com/Harville-Labs/agents/issues/57)).
 - **go**'s forge reference says how to find a failed GitLab child pipeline when its parent lists only an allow-failure job: list the children with `source=parent_pipeline` on the parent's ref ([#54](https://github.com/Harville-Labs/agents/pull/54)).
 - **go** and **show-me-your-work**: run notes (decision logs and resume notes) live in `.hl/notes/`, so one ignore line keeps them all out of git ([#37](https://github.com/Harville-Labs/agents/issues/37)).
 - The session reminder lives only in `rules/AGENTS.md`. The Claude Code hook, the Cursor hook, the OpenCode plugin, and the Pi extension print it (the last two through `lib/reminder.ts`), and Antigravity loads it as an always-on rule. The Pi extension no longer shows an "hl stack loaded" notice at every session start.
