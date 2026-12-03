@@ -29,6 +29,7 @@ Notable changes to the hl stack. The format follows [Keep a Changelog](https://k
 ### Fixed
 
 - **statechart**: runs on native Windows, reads TLC output with `\r\n` line ends, reports the line and column when SANY cannot parse a spec, and draws an arrow into a parent state to its border instead of through its title.
+- **statechart**: its test suite no longer leaves temporary directories behind. A Node global setup points `TMPDIR`, `TEMP`, and `TMP` at one directory per run and deletes it at the end. One run used to leave about 300 `statechart-*` directories in the system temp folder ([#59](https://github.com/Harville-Labs/agents/pull/59)).
 - The site serves the examples page at `/examples/`, the address that its sitemap, `llms.txt`, and field guide link to. Before, that address returned 404 ([#43](https://github.com/Harville-Labs/agents/pull/43)).
 
 ## [0.3.8] - 2026-11-19
