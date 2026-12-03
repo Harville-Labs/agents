@@ -117,6 +117,7 @@ The `principle-*` skills are one rule each. **go** reads and cites them, and you
 ## Changing this repository
 
 - Change rules and skills by pull request, like code. Say in the PR what prompted the change: a mistake an agent made, a review comment that keeps recurring, a new decision.
+- Keep changes in line with upstream [pstack](https://github.com/cursor/plugins/tree/main/pstack). Most of **go**, its playbooks, the principles, and the workflow skills come from it, so read the upstream version before you change one and match its approach: short rules over long prose, each rule in one place, a principle, script, or check instead of a repeated instruction, and the smallest change that fixes the problem. Bring in upstream changes as ports that name the pstack version, rather than rewriting them. When a change departs from pstack on purpose, say how and why in the PR.
 - Keep [AGENTS.md](AGENTS.md) short; it loads into every session. Put detail in a skill and link to it.
 - A rule belongs here only if it applies to every repository. Keep skills free of any one team's names, hosts, or infrastructure.
 - Skills use the `skills/<name>/SKILL.md` format, with `name` (matching the directory) and a `description` that says when to use it. Name harnesses in the order Claude Code, OpenCode, Codex, Pi, Cursor, Antigravity, and give none a feature the others lack without saying why. See [Harnesses](#harnesses) for what adding one takes.
