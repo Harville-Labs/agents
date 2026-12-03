@@ -48,4 +48,4 @@ jobs:
           unzip -q /tmp/lean.zip -d ~/lean
           rm /tmp/lean.zip
       - run: echo "LEAN_SYSROOT=$(dirname "$(dirname "$(ls ~/lean/*/bin/lean)")")" >> "$GITHUB_ENV"
-      - run: node --disable-warning=ExperimentalWarning --test test/lean-*.test.ts
+      - run: node --disable-warning=ExperimentalWarning --test-global-setup=test/tmp-root.ts --test test/lean-*.test.ts
