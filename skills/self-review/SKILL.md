@@ -1,6 +1,8 @@
 ---
 name: self-review
 description: Review your own diff against the repository's standards before reporting work as done or opening a PR. Use after finishing an implementation, before committing, or when asked to "review", "double-check", or "look over" changes.
+metadata:
+  slash-command: enabled
 ---
 
 # Self-review

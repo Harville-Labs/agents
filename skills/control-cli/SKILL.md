@@ -1,6 +1,8 @@
 ---
 name: control-cli
 description: Drive a command-line tool or terminal UI the way a user does and capture proof that it works. Runs one-shot commands and checks their output and exit code, and drives interactive TUIs through tmux with keystrokes and screen captures. Use when shipping or fixing a CLI or TUI, to reproduce a bug on its real surface, or for "run the CLI", "drive the TUI", or "show it working".
+metadata:
+  slash-command: enabled
 ---
 
 # Control CLI

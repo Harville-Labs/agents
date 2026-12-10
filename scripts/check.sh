@@ -34,8 +34,8 @@ for file in agents/*.md; do
   [ -z "$extra" ] || fail "$file: frontmatter may only hold name and description, not: $extra"
 done
 
-manifests=".claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json .antigravity-plugin/plugin.json"
-for file in $manifests .claude-plugin/marketplace.json hooks/*.json package.json; do
+manifests=".claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json .antigravity-plugin/plugin.json .duo-plugin/plugin.json"
+for file in $manifests .claude-plugin/marketplace.json marketplace.json hooks/*.json package.json; do
   python3 -m json.tool "$file" >/dev/null 2>&1 || fail "$file is not valid JSON"
 done
 versions=$(for file in $manifests; do python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["version"])' "$file" 2>/dev/null; done | sort -u)
@@ -44,10 +44,26 @@ versions=$(for file in $manifests; do python3 -c 'import json, sys; print(json.l
 sh hooks/cursor-session-start.sh | python3 -m json.tool >/dev/null 2>&1 ||
   fail "hooks/cursor-session-start.sh must print valid JSON"
 
+python3 -c '
+import json, sys
+src = json.load(open(".claude-plugin/plugin.json"))
+duo = json.load(open(".duo-plugin/plugin.json"))
+keys = ("name", "version", "description")
+if {k: duo.get(k) for k in keys} != {k: src.get(k) for k in keys}:
+    print("error: .duo-plugin/plugin.json must match .claude-plugin/plugin.json on name, version, and description; run scripts/package-duo.sh", file=sys.stderr)
+    sys.exit(1)
+' || fail ".duo-plugin/plugin.json does not match .claude-plugin/plugin.json (run scripts/package-duo.sh)"
+for pair in "skills ../skills" "agents ../agents" "rules ../rules"; do
+  set -- $pair
+  [ "$(readlink ".duo-plugin/$1" 2>/dev/null)" = "$2" ] ||
+    fail ".duo-plugin/$1 must be a symlink to $2 (run scripts/package-duo.sh)"
+done
+bun test scripts/duo-packaging.test.ts || fail "scripts/duo-packaging.test.ts failed"
+
 # Each harness needs its reference and a place in every list that names them.
 # Fields: reference file slug, name in prose, label on the site.
 for entry in "claude-code|Claude Code|claude code" "opencode|OpenCode|opencode" "codex|Codex|codex" "pi|Pi|pi" \
-  "cursor|Cursor|cursor" "antigravity|Antigravity|antigravity"; do
+  "cursor|Cursor|cursor" "antigravity|Antigravity|antigravity" "gitlab-duo|GitLab Duo|gitlab duo"; do
   slug=${entry%%|*}
   rest=${entry#*|}
   title=${rest%%|*}

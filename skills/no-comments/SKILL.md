@@ -2,6 +2,8 @@
 name: no-comments
 description: "Strip needless comments from a diff with the comment-auditor subagent, fix the workarounds it flags, and offer checks that enforce any real constraint a comment claimed. Use before review, or for /no-comments."
 disable-model-invocation: true
+metadata:
+  slash-command: enabled
 ---
 
 # No comments

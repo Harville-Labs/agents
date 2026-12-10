@@ -2,6 +2,8 @@
 name: catchup-video
 description: "Catch the user up like /catchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /catchup-video."
 disable-model-invocation: true
+metadata:
+  slash-command: enabled
 ---
 
 # Ketchup video

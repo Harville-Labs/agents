@@ -1,6 +1,8 @@
 ---
 name: write-adr
 description: Write an architecture decision record in docs/adr/. Use when a change breaks or alters an invariant in a repository's AGENTS.md, when choosing between real alternatives that a future contributor would question, or when asked to "write an ADR" or "record this decision".
+metadata:
+  slash-command: enabled
 ---
 
 # Write an ADR

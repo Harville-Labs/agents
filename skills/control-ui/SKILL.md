@@ -1,6 +1,8 @@
 ---
 name: control-ui
 description: Drive a web, browser, or Electron UI the way a user does and capture proof that it works. Starts the app, clicks and types through the real flow with Playwright or the harness's browser tool, and saves screenshots, console errors, and network failures. Use when shipping or fixing UI, to reproduce a UI bug, or for "check it in the browser", "drive the UI", or "show it working".
+metadata:
+  slash-command: enabled
 ---
 
 # Control UI
