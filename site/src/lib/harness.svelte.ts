@@ -1,4 +1,4 @@
-export type Harness = 'cc' | 'oc' | 'cx' | 'pi' | 'cu' | 'ag';
+export type Harness = 'cc' | 'oc' | 'cx' | 'pi' | 'cu' | 'ag' | 'gd';
 
 export const harnesses: { value: Harness; label: string }[] = [
   { value: 'cc', label: 'claude code' },
@@ -7,6 +7,7 @@ export const harnesses: { value: Harness; label: string }[] = [
   { value: 'pi', label: 'pi' },
   { value: 'cu', label: 'cursor' },
   { value: 'ag', label: 'antigravity' },
+  { value: 'gd', label: 'gitlab duo' },
 ];
 
 const prefixes: Record<Harness, string> = {
@@ -16,6 +17,7 @@ const prefixes: Record<Harness, string> = {
   pi: '/skill:',
   cu: '/',
   ag: '/',
+  gd: '/hl:',
 };
 
 export const installs: Record<Harness, string> = {
@@ -25,6 +27,7 @@ export const installs: Record<Harness, string> = {
   pi: 'pi install git:github.com/Harville-Labs/agents',
   cu: 'git clone https://github.com/Harville-Labs/agents.git ~/.cursor/plugins/local/hl',
   ag: 'agy plugin install https://github.com/Harville-Labs/agents',
+  gd: 'duo plugin marketplace add https://github.com/Harville-Labs/agents.git\nduo plugin install hl@harville-labs',
 };
 
 export const isHarness = (v: unknown): v is Harness => harnesses.some((h) => h.value === v);

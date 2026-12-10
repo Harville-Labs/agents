@@ -1,6 +1,8 @@
 ---
 name: add-service
 description: Add a new deployable service (web app or worker) to a repository - Dockerfile, health endpoint, image workflow, deploy/k8s manifests, and the infrastructure handoff. Use when creating a new container image, a new Kubernetes Deployment, or wiring an app into GitOps.
+metadata:
+  slash-command: enabled
 ---
 
 # Add a deployable service

@@ -5,6 +5,7 @@
 #   Codex:       copies AGENTS.md into ~/.codex/AGENTS.md (Codex has no imports)
 #   Pi:          copies AGENTS.md into ~/.pi/agent/AGENTS.md (no imports either)
 #   Antigravity: copies AGENTS.md into ~/.gemini/AGENTS.md (no imports either)
+#   GitLab Duo:  copies AGENTS.md into <duo config dir>/AGENTS.md (no imports)
 #
 # OpenCode takes the path in opencode.json, and Cursor keeps user rules in its
 # settings rather than a file, so neither is touched here.
@@ -17,6 +18,8 @@
 set -eu
 
 repo=$(cd "$(dirname "$0")/.." && pwd)
+duo_config_dir=${GLAB_CONFIG_DIR:-${XDG_CONFIG_HOME:+$XDG_CONFIG_HOME/gitlab/duo}}
+[ -n "$duo_config_dir" ] || duo_config_dir="$HOME/.gitlab/duo"
 begin='<!-- BEGIN harville-labs/agents (managed by scripts/install.sh) -->'
 end='<!-- END harville-labs/agents -->'
 dry_run=0
@@ -60,18 +63,20 @@ if [ "$uninstall" = 1 ]; then
   write_block "$HOME/.codex/AGENTS.md" ''
   write_block "$HOME/.pi/agent/AGENTS.md" ''
   write_block "$HOME/.gemini/AGENTS.md" ''
+  write_block "$duo_config_dir/AGENTS.md" ''
   exit 0
 fi
 
 write_block "$HOME/.claude/CLAUDE.md" "# Engineering standards
 @$repo/AGENTS.md"
 
-# Codex, Pi, and Antigravity can't import, so they get a copy with links made
-# absolute. Rerun after pulling.
+# Codex, Pi, Antigravity, and GitLab Duo can't import, so they get a copy
+# with links made absolute. Rerun after pulling.
 copy=$(sed "s#](skills/#]($repo/skills/#g" "$repo/AGENTS.md")
 write_block "$HOME/.codex/AGENTS.md" "$copy"
 write_block "$HOME/.pi/agent/AGENTS.md" "$copy"
 write_block "$HOME/.gemini/AGENTS.md" "$copy"
+write_block "$duo_config_dir/AGENTS.md" "$copy"
 
 cat <<EOF
 

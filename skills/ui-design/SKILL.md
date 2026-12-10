@@ -1,6 +1,8 @@
 ---
 name: ui-design
 description: Use for any change to how a user interface looks or feels, including building, redesigning, polishing, cleaning up, or restyling a page, screen, or component (dashboard, landing page, form, app shell, mobile UI, onboarding or auth flow), even from a short prompt like "polish this page" or "make it look good". Runs a design method on top of the repository's own design (a brief, motion and interaction rules, anti-slop rules, and a screenshot QA round), with a default style for repositories that have none.
+metadata:
+  slash-command: enabled
 ---
 
 # ui-design

@@ -1,6 +1,8 @@
 ---
 name: add-dependency
 description: Decide whether to add a third-party package and how to justify it. Use before running bun add, npm install, or go get for a runtime dependency, or when choosing between a library and hand-written code.
+metadata:
+  slash-command: enabled
 ---
 
 # Add a dependency

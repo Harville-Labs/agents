@@ -2,6 +2,8 @@
 name: write-paper
 description: "Turn an experiment's result into an arXiv-ready paper in the IEEE conference template, delivered as a PDF: vet the result, review the literature with a checked citation ledger, report the experiments the paper still needs, outline, make the figures and tables, draft, run a reviewer panel, and package the source for arXiv. Use for /write-paper, or when asked to write up a result, experiment, or finding as a paper or preprint."
 disable-model-invocation: true
+metadata:
+  slash-command: enabled
 ---
 
 # Write a paper

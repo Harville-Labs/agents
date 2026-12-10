@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"${XDG_CONFIG_HOME:+$XDG_CONFIG_HOME/gitlab/duo}\" \"$HOME/.gitlab/duo\" \"${GLAB_CONFIG_DIR:-}\"; do [ -n \"$d\" ] || continue; f=$(ls -td \"$d\"/plugins/harville-labs/hl/*/rules/AGENTS.md 2>/dev/null | head -n 1); if [ -n \"$f\" ]; then cat \"$f\"; break; fi; done; true"
+          }
+        ]
+      }
+    ]
+  }
+}

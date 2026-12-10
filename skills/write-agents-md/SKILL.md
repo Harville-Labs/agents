@@ -1,6 +1,8 @@
 ---
 name: write-agents-md
 description: Create or refresh a repository's AGENTS.md (and CLAUDE.md pointer) so AI agents can work in it safely. Use when a repository has no AGENTS.md, when its commands, layout, or invariants have changed, or when asked to "document this repo for agents".
+metadata:
+  slash-command: enabled
 ---
 
 # Write a repository's AGENTS.md

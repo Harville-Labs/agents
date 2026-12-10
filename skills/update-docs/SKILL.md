@@ -1,6 +1,8 @@
 ---
 name: update-docs
 description: Find and update every doc a change affects - README, docs/, config reference, changelog, AGENTS.md, examples - in plain house style. Use whenever a change adds or alters behavior, config, CLI flags, env vars, routes, or APIs, or when asked to write or fix documentation.
+metadata:
+  slash-command: enabled
 ---
 
 # Update docs
