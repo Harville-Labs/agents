@@ -1,12 +1,12 @@
 # Engineering standards
 
-Rules for AI coding agents (Claude Code, OpenCode, Codex, Pi, Cursor, Antigravity, and others) and the people reviewing their work, in every repository that adopts them. Each repository also has its own `AGENTS.md` with its commands, layout, and invariants. **A repository's file adds to these rules and can tighten them. It can't loosen them** unless an ADR in that repository says which rule it departs from and why. If you find a conflict with no ADR, follow these rules and point out the conflict.
+Rules for AI coding agents (Claude Code, OpenCode, Codex, Pi, Cursor, Antigravity, and others) and the people reviewing their work, in every repository that adopts them. Each repository also has its own `AGENTS.md` with its commands, layout, and invariants. **A repository's file adds to these rules and can tighten them. It can't loosen them** unless it names the rule it departs from and why. If you find an unnamed conflict, follow these rules and point it out.
 
 Details for specific stacks and topics live in the `*-best-practices` skills, and reusable workflows in the other skills, all under [skills/](skills/). For any nontrivial task (a feature, a bug fix, a refactor, a PR), start with the [go](skills/go/SKILL.md) skill: this repo's adaptation of poteto's pstack router. Loading this file alone does not install the skills or subagents. Install the plugin for your agent harness as described in this repository's README.
 
 ## How to work
 
-1. **Read before you write.** Read the repository's `AGENTS.md`, then the code you're changing and its callers. Match what's there: naming, structure, error handling, and test style. Remove needless comments even when nearby code has them.
+1. **Read before you write.** Read the repository's `AGENTS.md`, then the code you're changing and its callers. Match what's there: naming, structure, error handling, and test style. Delete comments even when nearby code has them.
 2. **Keep the change focused.** Make the smallest change that solves the task. Fix an existing problem when it blocks verification or is directly caused by your change. Put that fix in its own commit and list it in your report. Report unrelated problems you find without widening the task to fix them.
 3. **Prove it works.** Run the repository's full check command before saying you're done, and fix what it reports. If you can't run something (no database, no model server, no network), say exactly what you didn't run.
 4. **Report honestly.** Say what you changed, what you ran, and what you didn't verify. A failing test is reported as failing, with its output. Never describe a change as tested when it wasn't.
@@ -25,8 +25,8 @@ These are the standard, not a default. A new project uses them. An existing proj
 
 - **Files stay under 500 lines**, tests included. When a file would pass that, split it by responsibility before adding more. Generated files and lockfiles don't count. See the [code-best-practices](skills/code-best-practices/SKILL.md) skill.
 - **One copy of each piece of logic.** Before writing a helper, search for an existing one. When you'd write the same logic a second time, extract it and make both places call it. Duplicated validation, formatting, and business rules drift apart and become bugs.
-- **Comments are rare.** Keep one only for a non-obvious reason the code cannot show, such as an external constraint or public API contract. Delete narration, banners, commented-out code, and comments that excuse a workaround. Run [no-comments](skills/no-comments/SKILL.md) before review.
-- **Errors are specific and actionable.** Say what was wrong and how to fix it: `DATABASE_URL must be a postgres:// URL. For local development, \`bun run db:up\` starts one.` Handle an expected error explicitly; fix the cause of unexpected errors instead of hiding them behind a catch and an explanatory comment.
+- **No comments.** Code explains itself through names, types, and structure. A rule a comment would state becomes a test, a type, or a check in the repository's check command. The only text allowed is text a tool reads: a license header the license requires, a formatter or linter directive, a script metadata block, and doc comments that generate user-facing output such as CLI help. Run [no-comments](skills/no-comments/SKILL.md) before review.
+- **Errors are specific and actionable.** Say what was wrong and how to fix it: `DATABASE_URL must be a postgres:// URL. For local development, \`bun run db:up\` starts one.` Handle an expected error explicitly; fix the cause of unexpected errors instead of hiding them behind a catch.
 - **Validate at the boundary, trust inside it.** Config files, environment variables, request bodies, protocol messages, tool inputs, and model output get parsed with a schema (Zod in TypeScript, explicit parsing in Go) where they enter. Internal code takes the typed result and doesn't re-check it.
 - **Read the environment in one place.** Configuration is loaded and validated at startup (or in one config module) and passed down. Don't scatter `process.env` or `os.Getenv` through the code.
 - **Use libraries; don't hand-roll.** Use a well-maintained library over a home-grown version of parsers, protocol SDKs, crypto, auth, date handling, validation, accessible UI widgets (dialogs, menus, comboboxes), or anything with a long tail of edge cases. Every runtime dependency ships to users, so justify new ones in the PR. When you deliberately hand-roll something, write down why in the repository's `AGENTS.md`. See [skills/add-dependency](skills/add-dependency/SKILL.md).
@@ -71,11 +71,11 @@ More in the [git-best-practices](skills/git-best-practices/SKILL.md) skill. The 
 
 ## Decisions
 
-Record decisions a future contributor would otherwise question, and any change to an invariant in a repository's `AGENTS.md`, as an ADR in `docs/adr/`. Accepted ADRs are never edited, only superseded. See [skills/write-adr](skills/write-adr/SKILL.md).
+No ADRs and no decision logs in the repository. A decision lives in the code, the check that enforces it, and the PR that made it. A rule a future contributor must follow goes in the repository's `AGENTS.md` only when no check can enforce it.
 
 ## Writing
 
-Docs, comments, error messages, commit messages, and product copy follow the [technical-writing](skills/technical-writing/SKILL.md) skill's house style: plain words, short sentences, the specific claim instead of the general one, and no hype.
+Docs, error messages, commit messages, and product copy follow the [technical-writing](skills/technical-writing/SKILL.md) skill's house style: plain words, short sentences, the specific claim instead of the general one, and no hype.
 
 ## Deployment
 

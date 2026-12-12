@@ -241,7 +241,7 @@ export const reference = (n: Counts): GuideSection[] => [
         mono: true,
         body: [
           {
-            p: 'pinned toolchain, clippy -D warnings, thin binaries, types model states, no panics on input, no unsafe without an ADR, deterministic output.',
+            p: 'pinned toolchain, clippy -D warnings, thin binaries, types model states, no panics on input, no unsafe unless AGENTS.md allows it, deterministic output.',
           },
         ],
         keys: 'rust-best-practices',

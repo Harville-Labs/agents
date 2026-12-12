@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for AI coding agents and the humans reviewing their work in this repository. The shared standards (the `AGENTS.md` of the hl agents plugin) apply too. This file adds to them and can tighten them; it departs from one only where an ADR in `docs/adr/` says so.
+Guide for AI coding agents and the humans reviewing their work in this repository. The shared standards (the `AGENTS.md` of the hl agents plugin) apply too. This file adds to them and can tighten them; it departs from one only where it names the rule and why.
 
 ## What this repo is
 
@@ -24,9 +24,9 @@ Guide for AI coding agents and the humans reviewing their work in this repositor
 
 ## Invariants
 
-These hold the system together. A change that breaks one needs an ADR in `docs/adr/` first.
+These hold the system together. Each names the check in the check command that enforces it, or says why none can.
 
-1. **<Rule.>** <Why it matters.>
+1. **<Rule.>** <The check that enforces it.>
 
 ## How to make common changes
 

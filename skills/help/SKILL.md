@@ -121,7 +121,7 @@ The default answer is **go**, which runs most of the others when its steps need 
 | Turn their own working habits into a personal mode skill | [`automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`correct`](../correct/SKILL.md) |
-| Add a dependency, a service, an ADR, docs, or an `AGENTS.md` | [`add-dependency`](../add-dependency/SKILL.md), [`add-service`](../add-service/SKILL.md), [`write-adr`](../write-adr/SKILL.md), [`update-docs`](../update-docs/SKILL.md), [`write-agents-md`](../write-agents-md/SKILL.md) |
+| Add a dependency, a service, docs, or an `AGENTS.md` | [`add-dependency`](../add-dependency/SKILL.md), [`add-service`](../add-service/SKILL.md), [`update-docs`](../update-docs/SKILL.md), [`write-agents-md`](../write-agents-md/SKILL.md) |
 | Find their way around | `help` |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.

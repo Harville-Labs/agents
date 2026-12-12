@@ -41,7 +41,7 @@ A GitLab merge request (MR) follows every rule here. `Closes #<n>` closes the is
 
 - **What and why**, with `Closes #<issue>`.
 - **How it was tested**: the commands you ran and what you checked by hand. Not "tests pass". Say which tests, and what you looked at.
-- A checklist covering the full check command, docs, changelog, and ADRs. [templates/pull_request_template.md](../../../templates/pull_request_template.md) is the default.
+- A checklist covering the full check command, docs, and changelog. [templates/pull_request_template.md](../../../templates/pull_request_template.md) is the default.
 
 Keep PRs to one logical change. A refactor that a feature needs goes in its own PR first.
 

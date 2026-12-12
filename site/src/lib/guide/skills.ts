@@ -297,15 +297,6 @@ export const skills: GuideSection[] = [
           },
         ],
       },
-      {
-        title: [['write-adr', 'skills/write-adr/SKILL.md']],
-        mono: true,
-        one: 'records a decision.',
-        say: 'the answer to "why did we do it this way?" written before anyone asks.',
-        body: [
-          {
-            p: 'when an invariant changes or you chose between real alternatives. `NNNN-kebab.md` with context, decision, alternatives, consequences. never edit an accepted one; supersede it.',
-          },
         ],
       },
       {

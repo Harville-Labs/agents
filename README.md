@@ -6,13 +6,13 @@ The Harville Labs agent stack: engineering standards, skills, and subagents for 
 - **[skills/](skills/)**: the **go** router and its playbooks, the engineering principles, the `*-best-practices` standards, and review and writing workflows.
 - **[agents/](agents/)**: subagents (`worker`, `reviewer`, `verifier`, `comment-auditor`).
 - **[site/](site/)**: an interactive guide to how it all works, plus a field guide to every skill (`site/src/routes/guide/`), a sitemap, and `llms.txt` for models. Built with Vite and published to GitHub Pages.
-- **[templates/](templates/)**: starting points for a new repository's `AGENTS.md`, PR template, ADR, Biome config, `.editorconfig`, and file-length check.
+- **[templates/](templates/)**: starting points for a new repository's `AGENTS.md`, PR template, Biome config, `.editorconfig`, and file-length check.
 
 The **go** router, its playbooks, the principles, and most of the workflow skills take extreme inspiration from Lauren Tan's (poteto) [pstack and poteto mode](https://github.com/cursor/plugins/tree/main/pstack), with help from Michael Denyer's [Claude Code port](https://github.com/michael-denyer/pstack-claude). These tools are major advancements in the way developers work with agents. See [NOTICE](NOTICE) for the license.
 
 ## How it fits together
 
-Each repository keeps its own `AGENTS.md` for what's specific to it: commands, layout, invariants, and recipes. This repository holds what's the same everywhere. A repository's file can add rules and tighten these, and loosens one only with an ADR that says why.
+Each repository keeps its own `AGENTS.md` for what's specific to it: commands, layout, invariants, and recipes. This repository holds what's the same everywhere. A repository's file can add rules and tighten these, and loosens one only by naming the rule and why.
 
 For nontrivial work, start with **go**. It matches the task to a playbook (feature, bug fix, refactor, perf, PR, babysit, and more), copies the playbook's steps into the todo list, and runs the other skills as the steps need them.
 
@@ -108,7 +108,7 @@ Type a skill as `/hl:<name>` in Claude Code, `@<name>` in OpenCode, `$<name>` in
 | [create-verification-skill](skills/create-verification-skill/SKILL.md), [maintain-verification-skill](skills/maintain-verification-skill/SKILL.md), [create-formal-verification-skill](skills/create-formal-verification-skill/SKILL.md), [maintain-formal-verification-skill](skills/maintain-formal-verification-skill/SKILL.md) | Give agents a scripted or formal way to prove behavior, and keep it in line with the code |
 | [statechart](skills/statechart/SKILL.md) | Show a PM or designer a chart of what the user sees, checked by a TLA+ model, or chart a Lean 4 proof and flag its gaps |
 | [write-paper](skills/write-paper/SKILL.md) | Turn an experiment's result into an arXiv-ready IEEE paper as a PDF, with figures drawn from the run data, a checked citation ledger, a list of the experiments it still needs, and a reviewer panel |
-| [technical-writing](skills/technical-writing/SKILL.md), [update-docs](skills/update-docs/SKILL.md), [write-adr](skills/write-adr/SKILL.md), [write-agents-md](skills/write-agents-md/SKILL.md) | Write docs, decisions, and agent guides to a standard |
+| [technical-writing](skills/technical-writing/SKILL.md), [update-docs](skills/update-docs/SKILL.md), [write-agents-md](skills/write-agents-md/SKILL.md) | Write docs and agent guides to a standard |
 | [add-dependency](skills/add-dependency/SKILL.md), [add-service](skills/add-service/SKILL.md) | Justify a package, or add a container image, deploy manifests, and the infrastructure handoff |
 | [reflect](skills/reflect/SKILL.md), [correct](skills/correct/SKILL.md), [automate-me](skills/automate-me/SKILL.md) | Turn lessons and habits into skill edits |
 
