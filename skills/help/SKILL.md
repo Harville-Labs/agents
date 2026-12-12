@@ -121,6 +121,7 @@ The default answer is **go**, which runs most of the others when its steps need 
 | Turn their own working habits into a personal mode skill | [`automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`correct`](../correct/SKILL.md) |
+| Cut agent-facing docs, rules, and skills down to what checks can't enforce and what measurably helps | [`no-prose`](../no-prose/SKILL.md) |
 | Add a dependency, a service, docs, or an `AGENTS.md` | [`add-dependency`](../add-dependency/SKILL.md), [`add-service`](../add-service/SKILL.md), [`update-docs`](../update-docs/SKILL.md), [`write-agents-md`](../write-agents-md/SKILL.md) |
 | Find their way around | `help` |
 
@@ -133,6 +134,7 @@ Close calls:
 - `architect` sketches two shapes and picks one before code. For a large or contested design it runs `arena` instead.
 - `self-review` is the agent checking its own diff against the standards. `interrogate` has other models review the diff. `blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `deslop` cleans code. `unslop` cleans prose.
+- `correct` starts from mistakes agents keep making and encodes fixes. `no-prose` audits the existing docs, rules, and skills top-down and deletes what fails a blinded ablation.
 - `recall` rebuilds context across recent chats. `catchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
 

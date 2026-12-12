@@ -24,9 +24,11 @@ Guide for AI coding agents and the humans reviewing their work in this repositor
 
 ## Invariants
 
-These hold the system together. Each names the check in the check command that enforces it, or says why none can.
+These hold the system together. Each names what enforces it; a rule nothing can enforce says why.
 
-1. **<Rule.>** <The check that enforces it.>
+| Rule | Enforced by |
+|---|---|
+| <Rule.> | <Type, lint, test, or check script, with its path.> |
 
 ## How to make common changes
 

@@ -22,14 +22,14 @@ Don't write from memory. Read:
 Start from [templates/AGENTS.md](../../templates/AGENTS.md). Sections, in order, dropping any that would be empty:
 
 1. **What this repo is**: two or three sentences, and where the design docs are.
-2. **Commands**: install, the full check, single test, dev server, format. Each with a short description. Every command must work as written; run them.
+2. **Commands**: install, the full check, single test, how to run the product like a user, format. Each with a short description. Every command must work as written; run them.
 3. **Layout**: a table of path → what it owns → what it must not do.
-4. **Invariants**: numbered rules that hold the system together, each naming the check that enforces it, or why none can.
+4. **Invariants**: a table pairing each rule that holds the system together with what enforces it. Before adding a row, try to make the rule a type, lint, or test instead, per the [correct](../correct/SKILL.md) skill; a row nothing enforces says why.
 5. **How to make common changes**: step-by-step recipes for the changes people actually make here, naming exact files.
 6. **Conventions**: only where this repository differs from or adds to the org standards.
 7. **Things not to do**: specific traps in this codebase.
 
-Keep it under about 250 lines. Precise beats complete.
+`AGENTS.md` is read on every task, so every line costs context. Keep only what a check can't catch, and put task-specific judgment in a skill. Keep it under about 150 lines. Run [no-prose](../no-prose/SKILL.md) when it grows.
 
 ## Wire it up
 
@@ -43,5 +43,6 @@ Keep it under about 250 lines. Precise beats complete.
 
 - Every path, script, and file you mention exists: spot-check with `ls` and `rg`.
 - The check command matches CI.
+- Nothing restates what the code, a type, or a check already says.
 - Nothing contradicts the code. Where the code and the docs disagree, ask rather than picking one.
 - Nothing loosens an org rule (toolchain, file length, testing, security) without naming it and why.
