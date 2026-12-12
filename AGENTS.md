@@ -6,7 +6,7 @@ Details for specific stacks and topics live in the `*-best-practices` skills, an
 
 ## How to work
 
-1. **Read before you write.** Read the repository's `AGENTS.md`, then the code you're changing and its callers. Match what's there: naming, structure, error handling, and test style. Delete comments even when nearby code has them.
+1. **Read before you write.** Read the repository's `AGENTS.md`, then the code you're changing and its callers. Match what's there: naming, structure, error handling, and test style. Remove needless comments even when nearby code has them.
 2. **Keep the change focused.** Make the smallest change that solves the task. Fix an existing problem when it blocks verification or is directly caused by your change. Put that fix in its own commit and list it in your report. Report unrelated problems you find without widening the task to fix them.
 3. **Prove it works.** Run the repository's full check command before saying you're done, and fix what it reports. If you can't run something (no database, no model server, no network), say exactly what you didn't run.
 4. **Report honestly.** Say what you changed, what you ran, and what you didn't verify. A failing test is reported as failing, with its output. Never describe a change as tested when it wasn't.
@@ -25,7 +25,7 @@ These are the standard, not a default. A new project uses them. An existing proj
 
 - **Files stay under 500 lines**, tests included. When a file would pass that, split it by responsibility before adding more. Generated files and lockfiles don't count. See the [code-best-practices](skills/code-best-practices/SKILL.md) skill.
 - **One copy of each piece of logic.** Before writing a helper, search for an existing one. When you'd write the same logic a second time, extract it and make both places call it. Duplicated validation, formatting, and business rules drift apart and become bugs.
-- **No comments.** Code explains itself through names, types, and structure. A rule a comment would state becomes a test, a type, or a check in the repository's check command. The only text allowed is text a tool reads: a license header the license requires, a formatter or linter directive, a script metadata block, and doc comments that generate user-facing output such as CLI help. Run [no-comments](skills/no-comments/SKILL.md) before review.
+- **Comments almost never.** Code explains itself through names, types, and structure. A surprise in our own code is a reason to rename, extract, or reshape it, and a rule a comment would state becomes a test, type, or lint. A comment survives only where the comment-auditor keeps one: a license header, behavior forced by a dependency, platform, or protocol we can't reshape, a lint suppression for a faulty or style-only rule, a public API doc comment, or an issue or RFC link behind a constraint. Run [no-comments](skills/no-comments/SKILL.md) before review.
 - **Errors are specific and actionable.** Say what was wrong and how to fix it: `DATABASE_URL must be a postgres:// URL. For local development, \`bun run db:up\` starts one.` Handle an expected error explicitly; fix the cause of unexpected errors instead of hiding them behind a catch.
 - **Validate at the boundary, trust inside it.** Config files, environment variables, request bodies, protocol messages, tool inputs, and model output get parsed with a schema (Zod in TypeScript, explicit parsing in Go) where they enter. Internal code takes the typed result and doesn't re-check it.
 - **Read the environment in one place.** Configuration is loaded and validated at startup (or in one config module) and passed down. Don't scatter `process.env` or `os.Getenv` through the code.
@@ -36,6 +36,18 @@ These are the standard, not a default. A new project uses them. An existing proj
 - **Generated files are generated.** Never hand-edit lockfiles, migrations, generated schemas, or CI-written deploy pins. Change the source and rerun the generator.
 
 Stack-specific rules: [TypeScript](skills/typescript-best-practices/SKILL.md), [Svelte and SvelteKit](skills/svelte-best-practices/SKILL.md), [Python](skills/python-best-practices/SKILL.md), [Go](skills/go-best-practices/SKILL.md), [Rust](skills/rust-best-practices/SKILL.md).
+
+## Structure repositories for agents
+
+Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. The codebase is its memory: whatever pattern exists gets repeated. Structure each repository so the easy change is the right one.
+
+- **Fix a recurring mistake at the highest level that works.** First remove it with architecture or data structures, then make it unwritable with types, then catch it with a lint or test whose error names the fix, and write prose last, only for judgment calls. Human review is the weakest guard. The [correct](skills/correct/SKILL.md) skill does this.
+- **One way to do each thing.** Give each piece of state one owner and each task one supported path. Hide internals so a wrong import fails. Replace hand-synced lists with one source of truth. Delete old patterns an agent would copy.
+- **Boundaries are checked.** Package or directory boundaries, banned imports, and banned APIs are lint or dependency-graph rules in the check command, not sentences in `AGENTS.md`.
+- **One check command, run locally and in CI**, fast enough to run before every commit. Prove each new check fails on a real past mistake.
+- **Agents can run the product like a user.** Each repository has a command that starts the app or CLI and a way to capture evidence (output, screenshots, recordings), so an agent can verify its own change on the real surface.
+- **Always-on text stays short.** `AGENTS.md` holds what checks can't catch: commands, layout, and a rule table that pairs each invariant with what enforces it. Task-specific judgment goes in an on-demand skill, not the root file. Run [no-prose](skills/no-prose/SKILL.md) when it grows.
+- **Fix root causes.** A quick fix becomes the example the next agent copies.
 
 ## Tests
 
@@ -75,7 +87,7 @@ No ADRs and no decision logs in the repository. A decision lives in the code, th
 
 ## Writing
 
-Docs, error messages, commit messages, and product copy follow the [technical-writing](skills/technical-writing/SKILL.md) skill's house style: plain words, short sentences, the specific claim instead of the general one, and no hype.
+Docs, comments, error messages, commit messages, and product copy follow the [technical-writing](skills/technical-writing/SKILL.md) skill's house style: plain words, short sentences, the specific claim instead of the general one, and no hype.
 
 ## Deployment
 

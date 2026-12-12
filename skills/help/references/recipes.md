@@ -8,6 +8,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/in-your-own-words <long or messy ask>`
 - `/sharpen <the prompt you're about to send>`
 - `/reframe <what you're building, in your own words>`, when you can't name it well enough to ask for it
+- `/no-prose <dir or repo>`, to cut agent-facing markdown down to what checks can't enforce
 - `/hl:go investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /how to understand <subsystem>. then use /why to find out why it broke recently.`
 - `/recall my work on <topic> from last week, then read <issue>.`

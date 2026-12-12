@@ -23,6 +23,7 @@ The remaining triggers live only here:
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → **deslop**. Before review → **no-comments**.
+- The same mistake twice in a repo → **correct**. Agent-facing docs, rules, or skills grew → **no-prose**.
 - Shipping UI or a CLI → **control-ui** or **control-cli**.
 - A number you measured → **benchmark-checklist**.
 - PR or MR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.

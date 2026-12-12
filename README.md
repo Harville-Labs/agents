@@ -111,6 +111,7 @@ Type a skill as `/hl:<name>` in Claude Code, `@<name>` in OpenCode, `$<name>` in
 | [technical-writing](skills/technical-writing/SKILL.md), [update-docs](skills/update-docs/SKILL.md), [write-agents-md](skills/write-agents-md/SKILL.md) | Write docs and agent guides to a standard |
 | [add-dependency](skills/add-dependency/SKILL.md), [add-service](skills/add-service/SKILL.md) | Justify a package, or add a container image, deploy manifests, and the infrastructure handoff |
 | [reflect](skills/reflect/SKILL.md), [correct](skills/correct/SKILL.md), [automate-me](skills/automate-me/SKILL.md) | Turn lessons and habits into skill edits |
+| [no-prose](skills/no-prose/SKILL.md) | Replace agent-facing prose with checks and prune the rest by blinded ablation |
 
 The `principle-*` skills are one rule each. **go** reads and cites them, and you can steer with their names ("apply prove it works"). `/hl:help` explains when to use each skill.
 

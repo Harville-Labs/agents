@@ -241,6 +241,17 @@ export const skills: GuideSection[] = [
         ],
       },
       {
+        title: [['no-prose', 'skills/no-prose/SKILL.md']],
+        mono: true,
+        one: 'cuts agent docs down to what earns its place.',
+        say: 'a rule a check can enforce is a check, not a paragraph.',
+        body: [
+          {
+            p: 'inventories AGENTS.md, rules, and skills; turns enforceable claims into types, lints, and tests; deletes the rest unless a blinded ablation shows it helps.',
+          },
+        ],
+      },
+      {
         title: [['benchmark-checklist', 'skills/benchmark-checklist/SKILL.md']],
         mono: true,
         one: 'vets a number before you trust it.',
