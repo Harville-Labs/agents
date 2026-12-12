@@ -1,6 +1,6 @@
 # Writing
 
-Applies to docs, READMEs, comments, error messages, commit messages, PR descriptions, and product copy.
+Applies to docs, READMEs, error messages, commit messages, PR descriptions, and product copy.
 
 ## Voice
 
@@ -21,7 +21,7 @@ Applies to docs, READMEs, comments, error messages, commit messages, PR descript
 
 ## Code comments
 
-Most code gets no comment. Keep one only for a non-obvious reason the code can't show and you can't change: a license header, behavior forced by a dependency, platform, or protocol, a public API contract, or a link to the issue behind a constraint. A surprise in your own code is a reason to rename, extract, or reshape it, not to explain it. Narration, banners, commented-out code, and comments that excuse a workaround get deleted. The **no-comments** skill enforces this before review.
+Code gets no comments. A surprise is a reason to rename, extract, or reshape the code; a constraint is a reason to add a test or a check. The only text allowed is what a tool reads: a required license header, a formatter or linter directive, a script metadata block, and doc comments that generate user-facing output such as CLI help. The **no-comments** skill enforces this before review.
 
 ## Error messages
 

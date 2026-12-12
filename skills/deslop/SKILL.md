@@ -16,7 +16,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 
 ## Steps
 
-1. **Read the neighbors first.** For each file in the diff, read the unchanged code around the change. Its naming, error handling, and structure are the standard. Remove needless comments even when the neighbors have them.
+1. **Read the neighbors first.** For each file in the diff, read the unchanged code around the change. Its naming, error handling, and structure are the standard. Delete comments even when the neighbors have them.
 2. **Scan the diff for each pattern below.** Check every hunk, not a sample.
 3. **Fix each hit with the smallest edit** that makes the code read like its neighbors. When removing a guard or a catch, first prove it can't fire: trace the caller, the type, or the schema that rules it out. If you can't prove it, keep it.
 4. **Rerun the repository's check command.** A cleanup that breaks a test was not slop. Put it back.
@@ -31,7 +31,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 | Escape-hatch types | `any`, `as unknown as T`, `# type: ignore`, `unwrap()` on input, `@ts-expect-error` with no reason | Use the real type, or narrow it properly. |
 | Speculative abstraction | A helper, interface, option, or config flag with one caller and no second in sight; a factory wrapping one constructor | Inline it. |
 | Duplicated logic | A new helper that does what an existing one already does | Call the existing one. |
-| Narrating comments | `// increment the counter`, `// loop over items`, docstrings that restate the signature, section-banner comments | Delete. Keep only non-obvious reasons the code cannot show. |
+| Narrating comments | `// increment the counter`, `// loop over items`, docstrings that restate the signature, section-banner comments | Delete. |
 | Leftovers | Debug prints, commented-out code, unused imports and variables, `TODO` with no issue, temporary files | Delete. |
 | Off-style code | Different naming, quoting, or error style from the file; verbose loops where the file uses a library call; new patterns where an established one exists | Match the file. |
 | Over-logging | Log lines at `info` or above for routine steps, or any log of prompts, file contents, personal data, or credentials | Remove, or drop to `debug` without the sensitive data. |

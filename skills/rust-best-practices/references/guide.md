@@ -26,7 +26,7 @@ Applies to Rust workspaces and applications. The repository's `AGENTS.md` owns p
 - Return `Result` for expected failures and define specific error types with actionable context. Add context at boundaries where it helps the caller locate or fix the problem; preserve causes when wrapping errors.
 - Reserve `panic!`, `expect`, and `unwrap` for tests, impossible states backed by a documented invariant, or startup failures that cannot be recovered from. Never use them to handle input or I/O errors.
 - Use `?` to propagate errors. Don't discard errors or convert them to generic strings when callers need to distinguish conditions.
-- Avoid `unsafe`. If a repository has an ADR permitting a specific use, keep the unsafe block minimal, document its safety invariants, and test the safe interface around it.
+- Avoid `unsafe`. If a repository's `AGENTS.md` permits a specific use, keep the unsafe block minimal, document its safety invariants, and test the safe interface around it.
 
 ## Traits, generics, and dependencies
 

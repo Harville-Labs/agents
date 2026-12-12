@@ -105,10 +105,10 @@ export const playbooks: Playbook[] = [
     steps: [
       'Run deslop on the diff, then no-comments.',
       'Review your own diff with self-review.',
-      'Update docs, and write an ADR if a decision needs one.',
+      'Update docs, and the check behind any changed invariant.',
       'Write the description with technical-writing and unslop.',
     ],
-    skills: ['deslop', 'no-comments', 'self-review', 'update-docs', 'write-adr'],
+    skills: ['deslop', 'no-comments', 'self-review', 'update-docs'],
   },
   {
     task: 'Get my PR green',

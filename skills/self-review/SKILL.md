@@ -24,19 +24,19 @@ Go through each list. Fix what you find, then rerun the full check command.
 
 ## Repository invariants
 
-- [ ] Re-read the invariants and "things not to do" in the repository's `AGENTS.md`. The change breaks none of them, or an ADR is included.
+- [ ] Re-read the invariants and "things not to do" in the repository's `AGENTS.md`. The change breaks none of them, or it updates `AGENTS.md` and the check that enforces the invariant.
 - [ ] Code is in the layer that owns it (no agent behavior in a client, no I/O in a pure module, no server code bundled to the browser).
 
 ## Scope and style
 
 - [ ] The feature is only what was requested. No drive-by renames or restructuring.
 - [ ] Existing problems that blocked verification or were caused by this change are fixed in separate commits. Unrelated problems are reported without widening the task.
-- [ ] Reads like the code around it: naming and structure. Needless comments are removed even when nearby code has them.
+- [ ] Reads like the code around it: naming and structure. Comments are removed even when nearby code has them.
 - [ ] No file you touched is over 500 lines (the **code-best-practices** skill).
 - [ ] No duplicated logic: you searched for an existing helper or component before writing one, and nothing you wrote repeats logic that already exists.
 - [ ] Nothing hand-rolled that a well-maintained library already does (parsing, validation, dates, auth, accessible widgets).
 - [ ] The repository's toolchain is the standard one: TypeScript, Vite, and Biome for web; uv and Ruff for Python. No `pip`, `requirements.txt`, ESLint, Prettier, or `.js` sources slipped in.
-- [ ] Comments are limited to non-obvious reasons the code cannot show. No leftover debug output, commented-out code, or TODOs without an issue number.
+- [ ] No comments except what a tool reads (see the org `AGENTS.md`). No leftover debug output, commented-out code, or TODOs without an issue number.
 - [ ] No new dependency without a reason in the PR ([add-dependency](../add-dependency/SKILL.md)).
 - [ ] Generated files were regenerated, not edited.
 

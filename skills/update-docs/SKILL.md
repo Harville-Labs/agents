@@ -26,7 +26,7 @@ Then check this list:
 | A routing rule | The rule table in `docs/routing.md` and the summary in README |
 | A page or route | Navigation data, `static/sitemap.xml`, and any page that links to it |
 | How to build, test, or deploy | README and the repository's `AGENTS.md` commands section |
-| An invariant or architecture | `AGENTS.md`, `docs/architecture.md`, and an ADR |
+| An invariant or architecture | `AGENTS.md` and the check that enforces it |
 | Anything user-visible | `CHANGELOG.md` under **Unreleased** |
 
 ## Write it

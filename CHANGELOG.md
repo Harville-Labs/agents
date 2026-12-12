@@ -4,6 +4,14 @@ Notable changes to the hl stack. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Removed
+
+- **write-adr** and the ADR template. The standards no longer use ADRs: a decision lives in the code, the check that enforces it, and its PR, and a repository departs from an org rule by naming it in its `AGENTS.md`.
+
+### Changed
+
+- No comments. The only text allowed in code is what a tool reads: a required license header, formatter and linter directives, script metadata, and doc comments that generate user-facing output. The **comment-auditor** no longer keeps dependency or platform gotchas; those become tests or names.
+
 ### Added
 
 - **write-paper**: turns an experiment's result into an arXiv-ready paper in the IEEE conference template. It vets the result before any prose, reviews the literature into a citation ledger (`sources.tsv`), lists the experiments the paper still needs in `suggestions.md` (missing baselines, ablations, configurations, and repeats) and stops for the user when one is blocking, makes every plot and table with a script over the run data, drafts from generated number macros, builds `paper.pdf` and renders each page for a visual check, runs a reviewer panel and a citation audit, and packages the source for arXiv. Its `citations` script resolves every DOI and arXiv id through doi.org, rejects a DOI whose title doesn't match the ledger, writes a stamped `references.bib` that `check` rejects once edited by hand or out of date, and fails on any `\cite` key the ledger lacks. Its `build` script builds with latexmk, the TeX Live Docker image, or Tectonic, and fails on undefined references, missing files, and overfull lines. Its `package` script packs only the files pdflatex needs into the arXiv tarball, strips comments, refuses hidden text, and checks that the packed copy builds on its own. The go skill routes to it through a new Writing a paper playbook.

@@ -5,26 +5,26 @@ description: Create or refresh a repository's AGENTS.md (and CLAUDE.md pointer) 
 
 # Write a repository's AGENTS.md
 
-The org standards in the `agents` repository cover how we write software everywhere. A repository's `AGENTS.md` covers only what's **specific to that repository**: its commands, its layout, the rules that hold it together, and recipes for its common changes. Don't repeat the org standards; link to them where it helps. A repository's file can add rules and tighten the org's, but can't loosen them without an ADR that names the rule it departs from.
+The org standards in the `agents` repository cover how we write software everywhere. A repository's `AGENTS.md` covers only what's **specific to that repository**: its commands, its layout, the rules that hold it together, and recipes for its common changes. Don't repeat the org standards; link to them where it helps. A repository's file can add rules and tighten the org's, but can't loosen them without naming the rule it departs from and why.
 
 ## Research
 
 Don't write from memory. Read:
 
-- `README.md`, `CONTRIBUTING.md`, `docs/` (especially architecture and ADRs).
+- `README.md`, `CONTRIBUTING.md`, `docs/`.
 - `package.json` scripts / `Makefile` / `go.mod`, the lint and type config, `Dockerfile`s, CI workflows. The check command must be what CI actually runs.
 - The directory layout, two levels deep, and a representative file from each area.
 - `git log --oneline -30` for commit conventions and recent direction.
-- Comments that state constraints (`rg -n 'never|must|don.t|invariant' --type ts --type go .`).
+- Constraints stated in tests, lint config, and check scripts.
 
 ## Write
 
 Start from [templates/AGENTS.md](../../templates/AGENTS.md). Sections, in order, dropping any that would be empty:
 
 1. **What this repo is**: two or three sentences, and where the design docs are.
-2. **Commands**: install, the full check, single test, dev server, format. Each with a short comment. Every command must work as written; run them.
+2. **Commands**: install, the full check, single test, dev server, format. Each with a short description. Every command must work as written; run them.
 3. **Layout**: a table of path → what it owns → what it must not do.
-4. **Invariants**: numbered rules that hold the system together, each with the reason. Changing one requires an ADR.
+4. **Invariants**: numbered rules that hold the system together, each naming the check that enforces it, or why none can.
 5. **How to make common changes**: step-by-step recipes for the changes people actually make here, naming exact files.
 6. **Conventions**: only where this repository differs from or adds to the org standards.
 7. **Things not to do**: specific traps in this codebase.
@@ -44,4 +44,4 @@ Keep it under about 250 lines. Precise beats complete.
 - Every path, script, and file you mention exists: spot-check with `ls` and `rg`.
 - The check command matches CI.
 - Nothing contradicts the code. Where the code and the docs disagree, ask rather than picking one.
-- Nothing loosens an org rule (toolchain, file length, testing, security) without an ADR.
+- Nothing loosens an org rule (toolchain, file length, testing, security) without naming it and why.
