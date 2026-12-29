@@ -26,7 +26,7 @@ Apply the **type-system-discipline** principle skill first.
 | Schema-derived types | Reach for `Pick`/`Omit`/`Parameters`/`ReturnType`/`Awaited`/`typeof` before declaring a new interface. |
 | Object args | Pass objects, not positional, so argument order is self-documenting. Skip on hot paths (per-frame render, tokenizers, parsers). |
 | Real tests | Don't mock what you can run. Prefer the framework's real test primitives with leak/disposable checks, and verify UI in a running build. Mock only what you can't run locally. |
-| Toolchain | TypeScript only, built with Vite, formatted and linted with Biome. New projects run on Bun 1.4+ with a frozen lockfile. |
+| Toolchain | TypeScript only, built with Vite, formatted and linted with xfmt. New projects run on Bun 1.4+ with a frozen lockfile. |
 | Strict compiler | `strict` plus the extra flags in the toolchain reference. ESM with explicit `.ts` imports, `import type` for types, named exports. |
 | Cancellation and errors | Long work takes an `AbortSignal`. Throw `Error` subclasses and pass the original as `cause`. |
 | Structured telemetry | Prefer structured logger diagnostics with enough context to debug from an id. No `console.log` in shipped code. |

@@ -50,6 +50,6 @@ Every page, every time:
 
 Use one primary library per app, so components look and behave the same. Wrap a library component in your own only to fix its defaults for the whole app, not to restyle a single page.
 
-## Biome and Svelte
+## xfmt and Svelte
 
-Biome can't see template usage, so Svelte files turn off `noUnusedImports` and `noUnusedVariables` (and, in Tailwind apps, `useConst` and `useImportType`). `svelte-check` covers what Biome can't.
+xfmt formats and lints the script, markup, and styles of a Svelte file. It knows no types, so `svelte-check` stays in the check command.

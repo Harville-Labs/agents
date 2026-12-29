@@ -16,8 +16,9 @@ Details for specific stacks and topics live in the `*-best-practices` skills, an
 
 These are the standard, not a default. A new project uses them. An existing project that doesn't yet is migrated in its own PR, never as a side effect of another change.
 
-- **Web**: TypeScript only (no hand-written `.js`), built with Vite (SvelteKit for apps), formatted and linted with Biome, styled with Tailwind. No ESLint, Prettier, webpack, Create React App, or plain-CSS stylesheets and `<style>` blocks for things Tailwind can do. See the [typescript-best-practices](skills/typescript-best-practices/SKILL.md) skill.
-- **Python**: uv for everything: Python versions, virtual environments, dependencies, lockfile, and running commands. Never `pip install`, `requirements.txt`, Poetry, Pipenv, or conda. Ruff formats and lints. See the [python-best-practices](skills/python-best-practices/SKILL.md) skill.
+- **Formatting and linting**: [xfmt](https://harville-labs.github.io/xfmt/), for every language it supports. Python projects add it with `uv add --dev xfmt-py` and run `uv run xfmt .`. Other projects use `uv tool install xfmt-py` and run `xfmt .`. The PyPI package named `xfmt` is a different tool. Run it in the pre-commit hook and in CI, [as its docs show](https://harville-labs.github.io/xfmt/ci/). No Ruff, Biome, ESLint, Prettier, or other formatter or linter for a language xfmt covers. Type checkers and Clippy stay, as checks in `xfmt.toml`.
+- **Web**: TypeScript only (no hand-written `.js`), built with Vite (SvelteKit for apps), styled with Tailwind. No webpack, Create React App, or plain-CSS stylesheets and `<style>` blocks for things Tailwind can do. See the [typescript-best-practices](skills/typescript-best-practices/SKILL.md) skill.
+- **Python**: uv for everything: Python versions, virtual environments, dependencies, lockfile, and running commands. Never `pip install`, `requirements.txt`, Poetry, Pipenv, or conda. See the [python-best-practices](skills/python-best-practices/SKILL.md) skill.
 - **Go**: for small sandboxed services. See the [go-best-practices](skills/go-best-practices/SKILL.md) skill.
 - **Rust**: native applications and libraries. See the [rust-best-practices](skills/rust-best-practices/SKILL.md) skill.
 

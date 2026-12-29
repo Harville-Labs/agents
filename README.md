@@ -6,7 +6,7 @@ The Harville Labs agent stack: engineering standards, skills, and subagents for 
 - **[skills/](skills/)**: the **go** router and its playbooks, the engineering principles, the `*-best-practices` standards, and review and writing workflows.
 - **[agents/](agents/)**: subagents (`worker`, `reviewer`, `verifier`, `comment-auditor`).
 - **[site/](site/)**: an interactive guide to how it all works, plus a field guide to every skill (`site/src/routes/guide/`), a sitemap, and `llms.txt` for models. Built with Vite and published to GitHub Pages.
-- **[templates/](templates/)**: starting points for a new repository's `AGENTS.md`, PR template, Biome config, `.editorconfig`, and file-length check.
+- **[templates/](templates/)**: starting points for a new repository's `AGENTS.md`, PR template, `.editorconfig`, and file-length check.
 
 The **go** router, its playbooks, the principles, and most of the workflow skills take extreme inspiration from Lauren Tan's (poteto) [pstack and poteto mode](https://github.com/cursor/plugins/tree/main/pstack), with help from Michael Denyer's [Claude Code port](https://github.com/michael-denyer/pstack-claude). These tools are major advancements in the way developers work with agents. See [NOTICE](NOTICE) for the license.
 
