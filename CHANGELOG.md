@@ -10,6 +10,7 @@ Notable changes to the hl stack. The format follows [Keep a Changelog](https://k
 
 ### Changed
 
+- **xfmt** formats and lints every language it supports, in place of Ruff and Biome. The standards and the Python, TypeScript, and Svelte skills say how to install it from PyPI as `xfmt-py`. The Biome config template is gone.
 - AGENTS.md states the comment rule the **comment-auditor** enforces, so the two no longer disagree.
 
 ### Added

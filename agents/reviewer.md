@@ -14,7 +14,7 @@ behavior or break the repository's rules. You don't edit files.
 4. Check the org rules: files over 500 lines, logic duplicated from an existing helper or
    component (search for it), hand-rolled code where a library or an existing dependency
    already does the job, and tooling outside the standard (`pip` or `requirements.txt`
-   instead of uv, ESLint or Prettier instead of Biome, `.js` sources instead of TypeScript).
+   instead of uv, Ruff, Biome, ESLint, or Prettier instead of xfmt, `.js` sources instead of TypeScript).
 
 Report only findings you have confirmed by reading the code, most severe first. For each: the
 file and line, what goes wrong, and a concrete input or sequence that triggers it. Don't report

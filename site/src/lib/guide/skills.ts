@@ -308,8 +308,6 @@ export const skills: GuideSection[] = [
           },
         ],
       },
-        ],
-      },
       {
         title: [['write-agents-md', 'skills/write-agents-md/SKILL.md']],
         mono: true,

@@ -4,11 +4,11 @@ Applies to every TypeScript codebase: Bun monorepos, SvelteKit apps, scripts.
 
 ## Toolchain
 
-- **TypeScript, Vite, Biome.** Every web project is TypeScript, builds with Vite (through SvelteKit for apps), and formats and lints with Biome. No hand-written `.js` files except config a tool requires in JavaScript. No ESLint, Prettier, webpack, Rollup or esbuild configs of our own, Parcel, or Create React App. Libraries and CLIs that don't need a bundler compile with `tsc` or `bun build`.
+- **TypeScript, Vite, xfmt.** Every web project is TypeScript, builds with Vite (through SvelteKit for apps), and formats and lints with xfmt. No hand-written `.js` files except config a tool requires in JavaScript. No Biome, ESLint, Prettier, webpack, Rollup or esbuild configs of our own, Parcel, or Create React App. Libraries and CLIs that don't need a bundler compile with `tsc` or `bun build`.
 
 - **Runtime.** New projects use Bun (1.4+) with workspaces for monorepos. Existing Node projects stay on Node until someone records a reason to move. Don't switch a repository's package manager or runtime as a side effect of another change.
 - **Lockfiles.** Commit the lockfile. Install with the frozen flag in CI and Docker (`bun install --frozen-lockfile`, `npm ci`).
-- **Biome** formats and lints. Start from [templates/biome.json](../../../templates/biome.json): single quotes, 2-space indent, 100 columns, recommended rules, organize imports. Run the repository's `format` script instead of formatting by hand, and don't fight the formatter with ignore comments.
+- **[xfmt](https://harville-labs.github.io/xfmt/)** formats and lints. Install it with `uv tool install xfmt-py`, and run `xfmt .` instead of formatting by hand. The defaults need no settings: 2-space indent, 100 columns, sorted imports. A comment can't silence a rule. A real exception goes in `xfmt.toml` with a reason. In CI, use [the action](https://harville-labs.github.io/xfmt/ci/).
 - **Type checking** is part of the check command (`tsc -p .`, or `svelte-check` for SvelteKit). A green build with type errors is not green.
 
 ## Compiler settings

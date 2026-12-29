@@ -24,6 +24,6 @@ Apply the **typescript-best-practices** skill too. Svelte files are TypeScript.
 | Accessible every time | Real elements, labels, visible focus, a skip link, `aria-live` for status, 320px and 200% zoom, `prefers-reduced-motion`, `alt` text. |
 | Tailwind only | Utilities in markup, tokens and base styles in `src/app.css` layers. No plain stylesheets or `<style>` blocks a utility can replace. |
 | Tokens in one place | Colors, type, and spacing live as tokens in `src/app.css` and the library theme. Components use the tokens, never raw values. |
-| Biome plus svelte-check | Svelte files turn off Biome's unused-import and unused-variable rules. `svelte-check` covers the template. |
+| xfmt plus svelte-check | xfmt formats and lints Svelte files. `svelte-check` checks the types, template included. |
 
 Details: `references/guide.md`.

@@ -13,8 +13,8 @@ Apply the **type-system-discipline** principle skill first.
 |------|---------|
 | uv runs everything | Python versions, environments, dependencies, the lockfile, and every command go through uv. Never `pip install`, `requirements.txt`, `setup.py`, Poetry, Pipenv, or conda. |
 | One manifest | Dependencies live in `pyproject.toml`. Commit `uv.lock` and never edit it by hand. Migrate any other manifest in its own PR. |
-| Ruff and ty | `ruff format` and `ruff check` with `line-length = 100`, and `ty check` for types. No Black, isort, flake8, mypy, or Pyright. |
-| One check command | `uv sync --locked && uv run ruff format --check && uv run ruff check && uv run ty check && uv run pytest`. |
+| xfmt and ty | `xfmt` formats and lints, and `ty check` checks types. Add both with `uv add --dev xfmt-py ty`. The PyPI package named `xfmt` is a different tool. No Ruff, Black, isort, flake8, mypy, or Pyright. |
+| One check command | `uv sync --locked && uv run xfmt --check . && uv run ty check && uv run pytest`. |
 | Typed signatures | Type hints on every function signature. `Any` needs a comment saying why it's safe. |
 | Pydantic at the boundary | Parse external input with Pydantic, and the environment with `pydantic-settings` in one settings module loaded at startup. Pass typed models inward. |
 | Standard tools | `pathlib` for paths. `logging`, not `print`, outside a script's output. A timeout on every external async call. |

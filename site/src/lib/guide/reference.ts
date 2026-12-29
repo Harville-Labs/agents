@@ -201,7 +201,7 @@ export const reference = (n: Counts): GuideSection[] => [
         mono: true,
         body: [
           {
-            p: 'discriminated unions, branded types, unknown over any, schemas before guards, no `as`, `never` exhaustiveness, satisfies, strict ESM, vite, biome, bun.',
+            p: 'discriminated unions, branded types, unknown over any, schemas before guards, no `as`, `never` exhaustiveness, satisfies, strict ESM, vite, xfmt, bun.',
           },
         ],
         keys: 'typescript-best-practices',
@@ -221,7 +221,7 @@ export const reference = (n: Counts): GuideSection[] => [
         mono: true,
         body: [
           {
-            p: 'uv for everything, ruff and ty, one check command, typed signatures, pydantic at the boundary, pathlib, hermetic pytest.',
+            p: 'uv for everything, xfmt and ty, one check command, typed signatures, pydantic at the boundary, pathlib, hermetic pytest.',
           },
         ],
         keys: 'python-best-practices',
