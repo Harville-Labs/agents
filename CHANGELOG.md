@@ -4,6 +4,8 @@ Notable changes to the hl stack. The format follows [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
 ### Removed
 
 - **write-adr** and the ADR template. The standards no longer use ADRs: a decision lives in the code, the check that enforces it, and its PR, and a repository departs from an org rule by naming it in its `AGENTS.md`.
